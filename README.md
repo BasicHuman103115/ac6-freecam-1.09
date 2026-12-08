@@ -1,5 +1,7 @@
 # ARMORED CORE™ VI FIRES OF RUBICON™ free-cam (1.09 port)
 
+[![build](https://github.com/BasicHuman103115/ac6-freecam-1.09/actions/workflows/rust.yml/badge.svg)](https://github.com/BasicHuman103115/ac6-freecam-1.09/actions/workflows/rust.yml)
+
 A port of [vswarte/ac6-freecam](https://github.com/vswarte/ac6-freecam)
 v0.0.3 (AC6 1.06.1) to **ARMORED CORE VI FIRES OF RUBICON 1.09.0.0** on
 PC / Steam.
@@ -23,6 +25,12 @@ struct — the same technique used by ghostinthecamera's IGCS AC6 camera.
 - ARMORED CORE VI 1.09.0.0 (PC / Steam).
 - EAC disabled and offline play only.
 - A mod loader: me3 (recommended) or ModEngine2.
+
+## Download
+
+Download the latest `ac6-freecam-1.09.zip` from the
+[releases page](https://github.com/BasicHuman103115/ac6-freecam-1.09/releases/latest).
+The zip contains the DLL, `freecam.toml`, the launcher and the documentation.
 
 ## Installation
 

@@ -1,55 +1,44 @@
-# Publishing to GitHub
+# Publishing and releases
 
-This repository is ready to publish, but it is not initialized as a Git
-repository yet (Git was not installed when the files were prepared).
+This repository is published at
+<https://github.com/BasicHuman103115/ac6-freecam-1.09>.
 
-## 1. Install Git
+## CI
 
-```powershell
-winget install --id Git.Git -e --source winget
-```
+The `build` workflow runs on every push and pull request:
 
-Open a new terminal afterwards so `git` is on `PATH`.
+1. installs `nightly-x86_64-pc-windows-gnu`,
+2. installs MinGW-w64 GCC through MSYS2,
+3. runs `cargo build --release --locked`,
+4. uploads `ac6_freecam.dll` and `ac6-freecam-1.09.zip` as workflow artifacts.
 
-## 2. Create the local repository
+## Publishing a release
 
-Run from the project root:
-
-```powershell
-git init -b main
-git add .
-git commit -m "Port AC6 freecam to 1.09.0.0"
-```
-
-`dist/`, `target/` and log files are ignored by `.gitignore`.
-
-## 3. Create the GitHub repository
-
-Create an empty repository on GitHub (do not add a README, license or
-`.gitignore`), then:
-
-```powershell
-git remote add origin https://github.com/<your-user>/<your-repo>.git
-git push -u origin main
-```
-
-## 4. Publish a release
+The release job runs for tags beginning with `v`:
 
 ```powershell
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The `build` workflow will:
+It downloads the packaged zip from the build job and publishes it as a GitHub
+release with generated notes.
 
-1. build `ac6_freecam.dll` with the nightly GNU toolchain,
-2. upload the DLL and a ready-to-use zip as workflow artifacts,
-3. create a GitHub release containing `ac6-freecam-1.09.zip` for `v*` tags.
+## Local repository (fresh copy)
+
+```powershell
+git init -b main
+git add .
+git commit -m "Port AC6 freecam to 1.09.0.0"
+git remote add origin https://github.com/<your-user>/<your-repo>.git
+git push -u origin main
+```
+
+`dist/`, `target/` and log files are ignored by `.gitignore`.
 
 ## Licensing note
 
 The upstream `vswarte/ac6-freecam` repository is archived and has no license
-file. Before making the repository public, decide whether you have permission
-to redistribute the upstream code. See `NOTICE.md`. If you do not, keep the
-repository private or publish only the port's original code with a clear
-notice.
+file. Before redistributing the upstream code, decide whether you have
+permission to do so. See `NOTICE.md`. If you do not, keep the repository
+private or publish only the port's original code with a clear notice.
