@@ -1,0 +1,31 @@
+[package]
+name = "armoredcore6_freecam"
+version = "0.1.0"
+edition = "2021"
+description = "Armored Core VI 1.09 free camera, HUD toggle and time control"
+readme = "README.md"
+
+[lib]
+name = "ac6_freecam"
+crate-type = ["cdylib"]
+
+[dependencies]
+log = "0.4.1"
+serde = "1.0.160"
+toml = "0.7.1"
+broadsword = { git = "https://github.com/vswarte/broadsword.git" }
+retour = { version = "0.3.1", features = ["static-detour"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "z"
+
+[dependencies.windows]
+version = "0.51"
+features = [ 
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+]

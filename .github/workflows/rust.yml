@@ -1,0 +1,82 @@
+name: build
+
+on:
+  push:
+    branches: [master, main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Build DLL
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust nightly (GNU)
+        run: rustup toolchain install nightly-x86_64-pc-windows-gnu --profile minimal
+
+      - name: Install MinGW-w64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86_64-gcc
+
+      - name: Build release
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
+          cargo +nightly-x86_64-pc-windows-gnu build --release --locked
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path package | Out-Null
+          Copy-Item target/release/ac6_freecam.dll package/
+          Copy-Item freecam.toml package/
+          Copy-Item README.md package/
+          Copy-Item NOTICE.md package/
+          Copy-Item CHANGELOG.md package/
+          Copy-Item docs package/docs -Recurse
+          Copy-Item packaging/launch-me3.bat package/
+          Copy-Item packaging/README.txt package/
+          Compress-Archive -Path package/* -DestinationPath ac6-freecam-1.09.zip
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac6_freecam.dll
+          path: target/release/ac6_freecam.dll
+          if-no-files-found: error
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac6-freecam-1.09
+          path: ac6-freecam-1.09.zip
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: ac6-freecam-1.09
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ac6-freecam-1.09.zip
+          generate_release_notes: true

@@ -1,0 +1,12 @@
+/.idea
+/.vs
+/target
+/dist
+/package
+/logs
+/*.zip
+*.log
+*.dmp
+*.pdb
+Thumbs.db
+.DS_Store

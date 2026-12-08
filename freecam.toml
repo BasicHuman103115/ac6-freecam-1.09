@@ -1,0 +1,68 @@
+# AC6 freecam 1.09 configuration.
+#
+# Free-camera movement is built into the mod:
+#   IJKL  : move forward/back/left/right
+#   U / O : move down/up
+#   Arrows: rotate (left/right = yaw, up/down = pitch)
+# The keybinds below are mod hotkeys, not camera movement.
+
+# Toggles the freecam on and off
+[[keybinds]]
+key = "F"
+[keybinds.command]
+command = "ToggleFreecam"
+
+# Toggles the HUD
+[[keybinds]]
+key = "H"
+[keybinds.command]
+command = "ToggleHUD"
+
+# Toggles time control
+[[keybinds]]
+key = "T"
+[keybinds.command]
+command = "ToggleTimeControl"
+
+# Sets the game speed to 10% of its original
+[[keybinds]]
+key = "1"
+[keybinds.command]
+command = "SetTimeMultiplier"
+multiplier = 0.1
+
+# Sets the game speed to 50% of its original
+[[keybinds]]
+key = "5"
+[keybinds.command]
+command = "SetTimeMultiplier"
+multiplier = 0.5
+
+# Sets the game speed to its original pace
+[[keybinds]]
+key = "0"
+[keybinds.command]
+command = "SetTimeMultiplier"
+multiplier = 1.0
+
+# Sets the game speed to 0.001% of its original.
+# Don't use 0.0 because the mod divides by this.
+[[keybinds]]
+key = "P"
+[keybinds.command]
+command = "SetTimeMultiplier"
+multiplier = 0.001
+
+# Sets the free-camera movement/rotation speed to 1x
+[[keybinds]]
+key = "C"
+[keybinds.command]
+command = "SetCameraSpeedMultiplier"
+multiplier = 1.0
+
+# Sets the free-camera movement/rotation speed to 10x
+[[keybinds]]
+key = "8"
+[keybinds.command]
+command = "SetCameraSpeedMultiplier"
+multiplier = 10.0
